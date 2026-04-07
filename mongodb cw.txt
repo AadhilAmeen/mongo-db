@@ -1,0 +1,20 @@
+db.Clothes.find({"price":{$gt:500}}).pretty()
+db.Clothes.findOne({category:"Shirt"})
+db.Clothes.find({
+    $and: [
+        { price: { $lte: 300 } },
+        { stock: { $gt: 10 } }
+    ]
+}).pretty()
+
+db.Clothes.find({
+    $or: [
+        { price: { $lte: 200 } },
+        { discount:true }
+    ]
+}).pretty()
+
+db.Clothes.remove({"stock": 5}, 1)
+
+db.Clothes.update({"name":"Denim Jeans"},
+ {$set:{"stock":50}})
